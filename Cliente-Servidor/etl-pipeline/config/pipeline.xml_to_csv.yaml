@@ -1,0 +1,15 @@
+input: data/sample_dirty.xml
+output: data/sample_clean.csv
+report: data/report.md
+filters:
+  - type: trim
+  - type: numeric_cast
+    params: {columns: [age, salary]}
+  - type: impute_nulls
+    params: {column: age, method: mean}
+  - type: normalize_date
+    params: {column: joined, out_format: "%d/%m/%Y"}
+  - type: deduplicate
+    params: {keys: [id]}
+  - type: outliers
+    params: {column: salary, strategy: zscore, threshold: 2.5}

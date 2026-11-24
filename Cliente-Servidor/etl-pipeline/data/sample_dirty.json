@@ -1,0 +1,79 @@
+[
+  {
+    "id": "1",
+    "name": " Ana ",
+    "age": "30",
+    "joined": "2023-01-05",
+    "salary": "1000"
+  },
+  {
+    "id": "2",
+    "name": "Luis",
+    "age": null,
+    "joined": "05/02/2023",
+    "salary": "1100"
+  },
+  {
+    "id": "3",
+    "name": "Maria",
+    "age": "28",
+    "joined": "March 3, 2023",
+    "salary": "1050"
+  },
+  {
+    "id": "4",
+    "name": "Pedro",
+    "age": "29",
+    "joined": "2023-04-10",
+    "salary": "1020"
+  },
+  {
+    "id": "4",
+    "name": "Pedro",
+    "age": "29",
+    "joined": "2023-04-10",
+    "salary": "1020"
+  },
+  {
+    "id": "5",
+    "name": "Eva",
+    "age": "31",
+    "joined": "2023-05-11",
+    "salary": "1080"
+  },
+  {
+    "id": "6",
+    "name": "Juan",
+    "age": "27",
+    "joined": "2023-06-12",
+    "salary": "1010"
+  },
+  {
+    "id": "7",
+    "name": "Sofia",
+    "age": "26",
+    "joined": "2023-07-13",
+    "salary": "1040"
+  },
+  {
+    "id": "8",
+    "name": "Leo",
+    "age": "33",
+    "joined": "2023-08-14",
+    "salary": "1060"
+  },
+  {
+    "id": "9",
+    "name": "Ana",
+    "age": "30",
+    "joined": "2023-09-15",
+    "salary": "1070"
+  },
+  {
+    "id": "10",
+    "name": "Zed",
+    "age": "29",
+    "joined": "2023-10-16",
+    "salary": "999999"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "input": "data/sample_dirty.csv",
+  "output": "data/sample_clean.json",
+  "report": "data/report.json",
+  "filters": [
+    {"type": "trim"},
+    {"type": "group", "params": {"name": "numerico", "filters": [
+      {"type": "numeric_cast", "params": {"columns": ["age", "salary"]}},
+      {"type": "impute_nulls", "params": {"column": "age", "method": "median"}}
+    ]}},
+    {"type": "normalize_date", "params": {"column": "joined"}},
+    {"type": "case", "params": {"columns": ["name"], "mode": "title"}},
+    {"type": "deduplicate", "params": {"keys": ["id"]}},
+    {"type": "outliers", "params": {"column": "salary", "strategy": "iqr", "k": 1.5}}
+  ]
+}

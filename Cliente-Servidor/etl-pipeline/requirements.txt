@@ -1,0 +1,2 @@
+# PyYAML solo es necesario para configuraciones .yaml
+pyyaml>=6.0
