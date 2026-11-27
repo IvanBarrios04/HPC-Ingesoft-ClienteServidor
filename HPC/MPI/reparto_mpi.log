@@ -1,0 +1,160 @@
+N=500 procesos=1 rep=1 reparto: 0@head
+N=500 procesos=1 rep=2 reparto: 0@head
+N=500 procesos=1 rep=3 reparto: 0@head
+N=500 procesos=1 rep=4 reparto: 0@head
+N=500 procesos=1 rep=5 reparto: 0@head
+N=500 procesos=1 rep=6 reparto: 0@head
+N=500 procesos=1 rep=7 reparto: 0@head
+N=500 procesos=1 rep=8 reparto: 0@head
+N=500 procesos=1 rep=9 reparto: 0@head
+N=500 procesos=1 rep=10 reparto: 0@head
+N=500 procesos=2 rep=1 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=2 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=3 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=4 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=5 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=6 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=7 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=8 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=9 reparto: 0@head 1@wn1
+N=500 procesos=2 rep=10 reparto: 0@head 1@wn1
+N=500 procesos=4 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=4 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=500 procesos=8 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=500 procesos=8 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=1 rep=1 reparto: 0@head
+N=1000 procesos=1 rep=2 reparto: 0@head
+N=1000 procesos=1 rep=3 reparto: 0@head
+N=1000 procesos=1 rep=4 reparto: 0@head
+N=1000 procesos=1 rep=5 reparto: 0@head
+N=1000 procesos=1 rep=6 reparto: 0@head
+N=1000 procesos=1 rep=7 reparto: 0@head
+N=1000 procesos=1 rep=8 reparto: 0@head
+N=1000 procesos=1 rep=9 reparto: 0@head
+N=1000 procesos=1 rep=10 reparto: 0@head
+N=1000 procesos=2 rep=1 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=2 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=3 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=4 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=5 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=6 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=7 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=8 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=9 reparto: 0@head 1@wn1
+N=1000 procesos=2 rep=10 reparto: 0@head 1@wn1
+N=1000 procesos=4 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=4 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=1000 procesos=8 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=1000 procesos=8 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=1 rep=1 reparto: 0@head
+N=2000 procesos=1 rep=2 reparto: 0@head
+N=2000 procesos=1 rep=3 reparto: 0@head
+N=2000 procesos=1 rep=4 reparto: 0@head
+N=2000 procesos=1 rep=5 reparto: 0@head
+N=2000 procesos=1 rep=6 reparto: 0@head
+N=2000 procesos=1 rep=7 reparto: 0@head
+N=2000 procesos=1 rep=8 reparto: 0@head
+N=2000 procesos=1 rep=9 reparto: 0@head
+N=2000 procesos=1 rep=10 reparto: 0@head
+N=2000 procesos=2 rep=1 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=2 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=3 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=4 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=5 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=6 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=7 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=8 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=9 reparto: 0@head 1@wn1
+N=2000 procesos=2 rep=10 reparto: 0@head 1@wn1
+N=2000 procesos=4 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=4 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=2000 procesos=8 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=2000 procesos=8 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=1 rep=1 reparto: 0@head
+N=4000 procesos=1 rep=2 reparto: 0@head
+N=4000 procesos=1 rep=3 reparto: 0@head
+N=4000 procesos=1 rep=4 reparto: 0@head
+N=4000 procesos=1 rep=5 reparto: 0@head
+N=4000 procesos=1 rep=6 reparto: 0@head
+N=4000 procesos=1 rep=7 reparto: 0@head
+N=4000 procesos=1 rep=8 reparto: 0@head
+N=4000 procesos=1 rep=9 reparto: 0@head
+N=4000 procesos=1 rep=10 reparto: 0@head
+N=4000 procesos=2 rep=1 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=2 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=3 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=4 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=5 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=6 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=7 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=8 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=9 reparto: 0@head 1@wn1
+N=4000 procesos=2 rep=10 reparto: 0@head 1@wn1
+N=4000 procesos=4 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=4 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3
+N=4000 procesos=8 rep=1 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=2 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=3 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=4 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=5 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=6 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=7 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=8 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=9 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3
+N=4000 procesos=8 rep=10 reparto: 0@head 1@wn1 2@wn2 3@wn3 4@head 5@wn1 6@wn2 7@wn3

@@ -1,0 +1,92 @@
+################ head (32.200.112.30)
+hostname: head | IP privada: 172.31.0.50 
+Ubuntu 26.04.1 LTS
+7.0.0-1017-aws
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+BogoMIPS:                                4999.99
+Hypervisor vendor:                       KVM
+L1d cache:                               32 KiB (1 instance)
+L2 cache:                                1 MiB (1 instance)
+L3 cache:                                35.8 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:             908         299         402           2         314         608
+2
+gobernador: no expuesto (VM)
+t3.micro
+################ wn1 (3.238.91.20)
+Warning: Permanently added '3.238.91.20' (ED25519) to the list of known hosts.
+hostname: wn1 | IP privada: 172.31.0.51 
+Ubuntu 26.04.1 LTS
+7.0.0-1017-aws
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+BogoMIPS:                                4999.99
+Hypervisor vendor:                       KVM
+L1d cache:                               32 KiB (1 instance)
+L2 cache:                                1 MiB (1 instance)
+L3 cache:                                35.8 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:             908         306         431           2         279         602
+2
+gobernador: no expuesto (VM)
+t3.micro
+################ wn2 (44.223.80.100)
+Warning: Permanently added '44.223.80.100' (ED25519) to the list of known hosts.
+hostname: wn2 | IP privada: 172.31.0.52 
+Ubuntu 26.04.1 LTS
+7.0.0-1017-aws
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+BogoMIPS:                                4999.99
+Hypervisor vendor:                       KVM
+L1d cache:                               32 KiB (1 instance)
+L2 cache:                                1 MiB (1 instance)
+L3 cache:                                35.8 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:             908         308         432           2         276         600
+2
+gobernador: no expuesto (VM)
+t3.micro
+################ wn3 (44.213.250.216)
+Warning: Permanently added '44.213.250.216' (ED25519) to the list of known hosts.
+hostname: wn3 | IP privada: 172.31.0.53 
+Ubuntu 26.04.1 LTS
+7.0.0-1017-aws
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+BogoMIPS:                                4999.99
+Hypervisor vendor:                       KVM
+L1d cache:                               32 KiB (1 instance)
+L2 cache:                                1 MiB (1 instance)
+L3 cache:                                35.8 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:             908         322         418           2         276         585
+2
+gobernador: no expuesto (VM)
+t3.micro
+################ software (head)
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+MPICH Version:      4.3.2
+MPICH Release date: Mon Oct  6 11:14:20 AM CDT 2025
+MPICH ABI:          17:2:5
+################ latencia de red desde head
+wn1: rtt min/avg/max/mdev = 0.228/0.811/11.024/2.343 ms
+wn2: rtt min/avg/max/mdev = 0.240/2.834/24.089/6.406 ms
+wn3: rtt min/avg/max/mdev = 0.229/0.279/0.763/0.113 ms
