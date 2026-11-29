@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="intro">
+  <div>
+    <h1>Limpia tus datos antes de usarlos</h1>
+    <p class="lead">Sube un archivo CSV, JSON o XML. Quitamos espacios, duplicados y valores fuera de lugar, y te devolvemos los datos limpios con un reporte de lo que cambió.</p>
+
+    {% if error %}
+    <div class="error" role="alert">
+      <strong>No se pudo limpiar el archivo</strong>
+      {{ error }} Vuelve a elegir el archivo para intentarlo de nuevo.
+    </div>
+    {% endif %}
+
+    <form id="upload-form" class="panel" method="post" action="/process" enctype="multipart/form-data"
+          data-formats="{{ formats|join(',') }}">
+      <label class="drop" id="drop" for="file">
+        <input class="vh" id="file" type="file" name="file" accept="{{ formats|join(',') }}" required>
+        <span id="drop-empty">
+          <span class="drop-title">Arrastra tu archivo aquí</span>
+          <span class="drop-sub">o elige uno desde tu equipo</span>
+        </span>
+        <span id="drop-chosen" hidden>
+          <span class="drop-file">
+            <span class="tag" id="file-tag"></span>
+            <b id="file-name"></b>
+            <span id="file-meta"></span>
+          </span>
+          <span class="drop-sub">Haz clic o arrastra otro archivo para cambiarlo</span>
+        </span>
+      </label>
+      <p class="note" style="margin-top:10px">Acepta {{ formats|join(", ") }} de hasta {{ max_mb }} MB, en UTF-8.</p>
+      <p class="status" id="file-hint" role="alert" data-state="error"></p>
+      {% if samples %}
+      <p class="try">¿Sin datos a la mano? Descarga un archivo de ejemplo:
+        {% for s in samples %}<a href="/samples/{{ s }}">{{ s }}</a>{% endfor %}</p>
+      {% endif %}
+
+      <fieldset>
+        <legend>Qué limpieza aplicar</legend>
+        <div class="seg">
+          <label><input class="vh" type="radio" name="mode" value="auto" {{ "checked" if mode != "custom" }}><span>Básica</span></label>
+          <label><input class="vh" type="radio" name="mode" value="custom" {{ "checked" if mode == "custom" }}><span>Personalizada</span></label>
+        </div>
+        <p class="mode-note" id="note-auto" {{ "hidden" if mode == "custom" }}>Quita espacios sobrantes y elimina las filas duplicadas. Funciona con cualquier archivo.</p>
+        <p class="mode-note" id="note-custom" {{ "hidden" if mode != "custom" }}>Elige tus propios filtros y su orden. El ejemplo está pensado para los archivos de muestra.</p>
+
+        <div id="cfg" {{ "hidden" if mode != "custom" }}>
+          <label class="field" for="config">Filtros en JSON</label>
+          <textarea id="config" name="config" spellcheck="false" data-example="{{ example }}">{{ config_text }}</textarea>
+          <p class="status" id="config-status" aria-live="polite"></p>
+          <div class="tools">
+            <button type="button" class="linkbtn" id="reset-example">Restaurar el ejemplo</button>
+          </div>
+          <details style="margin-top:14px"><summary>Ver los filtros disponibles</summary>
+            <p class="note" style="margin-bottom:8px">Escribe uno de estos nombres en el campo <code>type</code> de cada filtro.</p>
+            <ul class="chips">{% for f in filters %}<li>{{ f }}</li>{% endfor %}</ul>
+          </details>
+        </div>
+      </fieldset>
+
+      <div class="submit">
+        <button class="btn" id="submit" type="submit">Limpiar archivo</button>
+      </div>
+    </form>
+  </div>
+
+  <aside class="specimen" aria-labelledby="spec-title">
+    <h2 id="spec-title">Así cambia una fila</h2>
+    <dl class="rec before">
+      <div class="head">Antes</div>
+      <dt>nombre</dt><dd class="bad">  ana pérez </dd>
+      <dt>ingreso</dt><dd class="bad">15/01/2023</dd>
+      <dt>edad</dt><dd class="bad void">vacía</dd>
+    </dl>
+    <dl class="rec after">
+      <div class="head">Después</div>
+      <dt>nombre</dt><dd class="good">Ana Pérez</dd>
+      <dt>ingreso</dt><dd class="good">2023-01-15</dd>
+      <dt>edad</dt><dd class="good">29</dd>
+    </dl>
+    <ul>
+      <li>Se recortan los espacios y se corrigen las mayúsculas.</li>
+      <li>Las fechas pasan a un único formato.</li>
+      <li>Los vacíos se rellenan con la mediana de la columna.</li>
+    </ul>
+    <p class="note" style="margin-top:12px">Ejemplo ilustrativo. Tú decides qué filtros se aplican.</p>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

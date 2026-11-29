@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Resultado · Motor ETL{% endblock %}
+{% block nav %}<a href="/">Limpiar otro archivo</a>{% endblock %}
+{% block content %}
+{% set r = result.report %}
+{% set base = r.rows_in or 1 %}
+{% set removed = r.rows_in - r.rows_out %}
+
+<div class="res-head">
+  <h1>{{ r.rows_out }} de {{ r.rows_in }} filas listas</h1>
+  <p class="lead">
+    {% if removed %}Se eliminaron {{ removed }} {{ "fila" if removed == 1 else "filas" }} de <b>{{ filename }}</b>.
+    {% else %}No se eliminó ninguna fila de <b>{{ filename }}</b>.{% endif %}
+    La limpieza tardó {{ r.duration_s }} s.
+  </p>
+</div>
+
+<section aria-labelledby="dl-title">
+  <h2 id="dl-title">Descarga tus resultados</h2>
+  <p class="note">Los archivos se borran del servidor después de una hora.</p>
+  <ul class="files">
+    {% for name, label, text in downloads %}
+    <li class="{{ 'main' if name.endswith('.zip') }}">
+      <span class="fmt">{{ name.rsplit('.', 1)[1]|upper }}</span>
+      <span><b>{{ label }}</b><small>{{ text }}</small></span>
+      <a class="btn small {{ '' if name.endswith('.zip') else 'ghost' }}" href="/jobs/{{ result.job_id }}/{{ name }}"
+         download>Descargar<span class="vh"> {{ label }}</span></a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="flow-title">
+  <h2 id="flow-title">Por dónde pasaron tus datos</h2>
+  <p class="note">Cada filtro recibe las filas del paso anterior. El tramo ocre muestra las que ese filtro eliminó.</p>
+  <ol class="flow">
+    <li class="ends">
+      <span class="name">Archivo original</span>
+      <span class="bar" style="--i:0"><i class="keep" style="--keep:100%; --i:0"></i></span>
+      <span class="num"><b>{{ r.rows_in }}</b></span>
+    </li>
+    {% for s in r.steps %}
+    {% set lost = s.records_in - s.records_out %}
+    <li>
+      <span class="name">{{ s.filter_name }}</span>
+      <span class="bar">
+        <i class="keep" style="--keep:{{ (s.records_out / base * 100)|round(2) }}%; --i:{{ loop.index }}"></i>
+        {% if lost > 0 %}<i class="lost" style="--lost:{{ (lost / base * 100)|round(2) }}%; --i:{{ loop.index }}"></i>{% endif %}
+      </span>
+      <span class="num"><b>{{ s.records_out }}</b>{% if lost > 0 %}<span class="minus">−{{ lost }}</span>{% endif %}</span>
+    </li>
+    {% endfor %}
+    <li class="ends">
+      <span class="name">Resultado final</span>
+      <span class="bar"><i class="keep" style="--keep:{{ (r.rows_out / base * 100)|round(2) }}%; --i:{{ r.steps|length + 1 }}"></i></span>
+      <span class="num"><b>{{ r.rows_out }}</b></span>
+    </li>
+  </ol>
+  <div class="legend"><span>Filas que continúan</span><span>Filas eliminadas en ese paso</span></div>
+</section>
+
+<section aria-labelledby="iss-title">
+  <h2 id="iss-title">Incidencias encontradas</h2>
+  {% if r.issues %}
+  <ul class="issues">
+    {% for msg, n in r.issues.items() %}<li><span>{{ msg }}</span><b>{{ n }}</b></li>{% endfor %}
+  </ul>
+  {% else %}
+  <p class="note">No hubo incidencias: todos los valores se pudieron interpretar.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="prev-title">
+  <h2 id="prev-title">Vista previa de los datos limpios</h2>
+  {% if result.preview %}
+  <p class="note">Primeras {{ result.preview|length }} de {{ r.rows_out }} filas.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Vista previa, desplázate para ver más">
+    <table>
+      <thead><tr><th class="idx">#</th>{% for c in result.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in result.preview %}
+        <tr><td class="idx">{{ loop.index }}</td>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="note">Después de la limpieza no quedó ninguna fila. Revisa los filtros o el contenido del archivo.</p>
+  {% endif %}
+
+  {% if r.columns %}
+  <details class="profile">
+    <summary>Ver el perfil de cada columna</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Columna</th><th class="num">Vacíos</th><th class="num">Valores distintos</th>
+          <th class="num">Mínimo</th><th class="num">Máximo</th><th class="num">Media</th></tr></thead>
+        <tbody>
+          {% for col, p in r.columns.items() %}
+          <tr><td>{{ col }}</td>
+            <td class="num {{ 'warn' if p.nulls }}">{{ p.nulls }}</td>
+            <td class="num">{{ p.distinct }}</td>
+            <td class="num">{{ p.get('min', '') }}</td>
+            <td class="num">{{ p.get('max', '') }}</td>
+            <td class="num">{{ p.get('mean', '') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endif %}
+</section>
+
+<div class="after-actions">
+  <a class="btn" href="/">Limpiar otro archivo</a>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+# PyYAML solo es necesario para configuraciones .yaml
+pyyaml>=6.0
+# Flask solo es necesario para la interfaz web (serve.py)
+flask>=3.0
