@@ -12,156 +12,270 @@ archivo sucio → Reader (Factory) → [Filtro 1] → [Filtro 2] → ... → [Fi
                                                                           └→ RunReport → ReportWriter (JSON/MD)
 ```
 
-## Diagrama de clases (Mermaid)
+## Diagrama de clases (plantUML)
 
-```mermaid
-classDiagram
-    direction LR
+```@startuml etl-pipeline-class-diagram
+title Motor ETL: Pipes and Filters (diagrama de clases)
 
-    class Record {
-        +dict fields
-        +list issues
-    }
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide empty members
 
-    class Pipeline {
-        -Reader reader
-        -list~Filter~ filters
-        -Writer writer
-        -ReportWriter reportWriter
-        +run() RunReport
-    }
-    class PipelineBuilder {
-        +read(path) PipelineBuilder
-        +add(filter) PipelineBuilder
-        +write(path) PipelineBuilder
-        +report(path) PipelineBuilder
-        +build() Pipeline
-        +from_dict(cfg)$ Pipeline
-        +from_config(path)$ Pipeline
-    }
-    class RunReport {
-        +int rows_in
-        +int rows_out
-        +list~StepReport~ steps
-        +dict issues
-        +dict columns
-    }
+' ============================================================
+package "core  (motor y contratos)" as core #F5F5F5 {
 
-    class Validator {
-        <<abstract>>
-        -Validator next
-        +set_next(v) Validator
-        +validate(record) str
-        #_check(record) str
-    }
-    class RequiredValidator
-    class RangeValidator
-    class PatternValidator
-    class ValidationFilter {
-        -Validator chain
-    }
+  class Record <<frozen dataclass>> {
+    +fields : dict
+    +issues : tuple[str]
+    +evolve(changes, issue) : Record
+  }
 
-    class Filter {
-        <<abstract>>
-        +label str
-        +process(records) list~Record~
-        +from_config(params)$ Filter
-    }
-    class TextTrimFilter
-    class CaseNormalizationFilter
-    class NumericCastFilter
-    class NullImputationFilter
-    class DateNormalizationFilter
-    class DropNullsFilter
-    class DuplicateRemovalFilter
-    class OutlierFilter {
-        -OutlierStrategy strategy
-    }
-    class CompositeFilter {
-        -list~Filter~ filters
-    }
+  abstract class Filter {
+    +label() : str
+    {abstract} +process(records) : list[Record]
+    {static} +from_config(params) : Filter
+  }
 
-    class OutlierStrategy {
-        <<abstract>>
-        +find_outliers(values) set~int~
-    }
-    class ZScoreStrategy
-    class IQRStrategy
+  interface Reader <<port>> {
+    +read(path) : list[Record]
+  }
+  interface Writer <<port>> {
+    +write(records, path)
+  }
+  interface ReportWriter <<port>> {
+    +write(report, path)
+  }
 
-    class Reader {
-        <<abstract>>
-        +read(path) list~Record~
-    }
-    class CsvReader
-    class JsonReader
-    class XmlReader
-    class Writer {
-        <<abstract>>
-        +write(records, path)
-    }
-    class CsvWriter
-    class JsonWriter
-    class ReportWriter {
-        <<abstract>>
-        +write(report, path)
-    }
-    class JsonReport
-    class MarkdownReport
+  class Pipeline {
+    +run() : RunReport
+  }
 
-    class ReaderFactory {
-        +register(ext)$
-        +create(path)$ Reader
-    }
-    class WriterFactory {
-        +create(path)$ Writer
-    }
-    class ReportFactory {
-        +create(path)$ ReportWriter
-    }
+  class PipelineBuilder <<Builder>> {
+    +read(path) : PipelineBuilder
+    +add(filter) : PipelineBuilder
+    +write(path) : PipelineBuilder
+    +report(path) : PipelineBuilder
+    +build() : Pipeline
+    {static} +from_dict(cfg) : Pipeline
+    {static} +from_config(path) : Pipeline
+  }
 
-    Filter <|-- TextTrimFilter
-    Filter <|-- CaseNormalizationFilter
-    Filter <|-- NumericCastFilter
-    Filter <|-- NullImputationFilter
-    Filter <|-- DateNormalizationFilter
-    Filter <|-- DropNullsFilter
-    Filter <|-- DuplicateRemovalFilter
-    Filter <|-- OutlierFilter
-    Filter <|-- CompositeFilter
-    Filter <|-- ValidationFilter
-    Validator <|-- RequiredValidator
-    Validator <|-- RangeValidator
-    Validator <|-- PatternValidator
-    Validator o-- Validator : next (Chain of Responsibility)
-    ValidationFilter o-- Validator : chain
-    CompositeFilter o-- Filter : Composite
+  class RunReport {
+    +source : str
+    +target : str
+    +rows_in : int
+    +rows_out : int
+    +duration_s : float
+    +issues : dict
+    +columns : dict
+    +to_dict() : dict
+  }
 
-    OutlierStrategy <|-- ZScoreStrategy
-    OutlierStrategy <|-- IQRStrategy
-    OutlierFilter o-- OutlierStrategy : Strategy
+  class StepReport {
+    +filter_name : str
+    +records_in : int
+    +records_out : int
+    +removed() : int
+  }
+}
 
-    Reader <|-- CsvReader
-    Reader <|-- JsonReader
-    Reader <|-- XmlReader
-    Writer <|-- CsvWriter
-    Writer <|-- JsonWriter
-    ReportWriter <|-- JsonReport
-    ReportWriter <|-- MarkdownReport
+' ============================================================
+package "filters  (estaciones de limpieza)" as filters #E8F1FB {
 
-    ReaderFactory ..> Reader : crea
-    WriterFactory ..> Writer : crea
-    ReportFactory ..> ReportWriter : crea
+  class TextTrimFilter
+  class CaseNormalizationFilter {
+    +columns
+    +mode
+  }
+  class NumericCastFilter {
+    +columns
+  }
+  class NullImputationFilter {
+    +column
+    +method
+  }
+  class DateNormalizationFilter {
+    +column
+    +out_format
+  }
+  class DropNullsFilter {
+    +columns
+  }
+  class DuplicateRemovalFilter {
+    +keys
+  }
+  class OutlierFilter {
+    +column
+    -strategy : OutlierStrategy
+  }
+  class ValidationFilter {
+    -chain : Validator
+    +drop : bool
+  }
+  class CompositeFilter <<Composite>> {
+    -filters : list[Filter]
+    +name : str
+  }
+  class "FILTER_REGISTRY" as Registry <<registro>> {
+    "trim" → TextTrimFilter
+    "outliers" → OutlierFilter
+    "validate" → ValidationFilter
+    ...
+    build_filter(step) : Filter
+  }
+}
 
-    PipelineBuilder ..> Pipeline : construye
-    PipelineBuilder ..> ReaderFactory
-    PipelineBuilder ..> WriterFactory
-    PipelineBuilder ..> ReportFactory
-    Pipeline o-- Filter
-    Pipeline o-- Reader
-    Pipeline o-- Writer
-    Pipeline o-- ReportWriter
-    Pipeline ..> RunReport : produce
-    Filter ..> Record : recibe/devuelve
+' ============================================================
+package "strategies  (algoritmos intercambiables)" as strategies #FFF4E0 {
+
+  abstract class OutlierStrategy <<Strategy>> {
+    {abstract} +find_outliers(values) : set[int]
+  }
+  class IQRStrategy {
+    +k : float
+    +find_outliers(values)
+  }
+  class ZScoreStrategy {
+    +threshold : float
+    +find_outliers(values)
+  }
+}
+
+' ============================================================
+package "validators  (Chain of Responsibility)" as validators #EAF7EA {
+
+  abstract class Validator <<Handler>> {
+    -next : Validator
+    +set_next(v) : Validator
+    +validate(record) : str
+    {abstract} #_check(record) : str
+  }
+  class RequiredValidator {
+    +columns
+  }
+  class RangeValidator {
+    +column
+    +min
+    +max
+  }
+  class PatternValidator {
+    +column
+    +regex
+  }
+}
+
+' ============================================================
+package "adapters  (E/S del exterior)" as adapters #FBEAEA {
+
+  class CsvReader
+  class JsonReader
+  class XmlReader
+  class CsvWriter
+  class JsonWriter
+  class JsonReport
+  class MarkdownReport
+
+  class ReaderFactory <<Factory>> {
+    +register(ext)
+    +create(path) : Reader
+  }
+  class WriterFactory <<Factory>> {
+    +register(ext)
+    +create(path) : Writer
+  }
+  class ReportFactory <<Factory>> {
+    +register(ext)
+    +create(path) : ReportWriter
+  }
+}
+
+' ===================== HERENCIA / REALIZACIÓN ===================
+Filter <|-- TextTrimFilter
+Filter <|-- CaseNormalizationFilter
+Filter <|-- NumericCastFilter
+Filter <|-- NullImputationFilter
+Filter <|-- DateNormalizationFilter
+Filter <|-- DropNullsFilter
+Filter <|-- DuplicateRemovalFilter
+Filter <|-- OutlierFilter
+Filter <|-- ValidationFilter
+Filter <|-- CompositeFilter
+
+OutlierStrategy <|-- IQRStrategy
+OutlierStrategy <|-- ZScoreStrategy
+
+Validator <|-- RequiredValidator
+Validator <|-- RangeValidator
+Validator <|-- PatternValidator
+
+Reader <|.. CsvReader
+Reader <|.. JsonReader
+Reader <|.. XmlReader
+Writer <|.. CsvWriter
+Writer <|.. JsonWriter
+ReportWriter <|.. JsonReport
+ReportWriter <|.. MarkdownReport
+
+' ===================== ASOCIACIONES =============================
+' Pipeline solo conoce abstracciones
+Pipeline o--> "1" Reader
+Pipeline o--> "0..*" Filter : filtros ordenados
+Pipeline o--> "1" Writer
+Pipeline o--> "0..1" ReportWriter
+Pipeline ..> RunReport : produce
+RunReport *--> "0..*" StepReport
+
+' Contrato de datos que viaja por las tuberías
+Filter ..> Record : recibe y devuelve
+Reader ..> Record : produce
+Writer ..> Record : consume
+
+' Strategy
+OutlierFilter o--> "1" OutlierStrategy : strategy
+
+' Chain of Responsibility
+Validator o--> "0..1" Validator : next
+ValidationFilter o--> "1" Validator : chain (primer eslabón)
+
+' Composite
+CompositeFilter o--> "1..*" Filter : filtros hijos
+
+' Builder: crea el Pipeline y usa registro y factorías (raíz de composición)
+PipelineBuilder ..> Pipeline : <<create>>
+PipelineBuilder ..> Registry : build_filter()
+PipelineBuilder ..> ReaderFactory
+PipelineBuilder ..> WriterFactory
+PipelineBuilder ..> ReportFactory
+
+Registry ..> Filter : instancia
+
+' Factory Method / Registro por extensión
+ReaderFactory ..> Reader : <<create>>
+WriterFactory ..> Writer : <<create>>
+ReportFactory ..> ReportWriter : <<create>>
+
+note right of Pipeline
+  El motor NO importa filtros
+  ni formatos concretos:
+  solo depende de Filter,
+  Reader, Writer y ReportWriter.
+end note
+
+note bottom of Record
+  Inmutable: cada filtro
+  devuelve registros nuevos
+  con evolve().
+end note
+
+note bottom of ReaderFactory
+  Registro por extensión
+  (.csv, .json, .xml):
+  elimina el if/switch.
+end note
+
+@enduml
 ```
 
 ## Interfaz web (adaptador primario)
